@@ -1,0 +1,58 @@
+{{define "content"}}
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+    <div>
+        <h2
+            class="cyber-font text-5xl font-black mb-2 tracking-tighter italic uppercase text-white shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+            КАТАЛОГ_ПРОМПТОВ</h2>
+        <p class="text-cyan-500 opacity-70 cyber-font text-sm uppercase tracking-widest">фильтрация входящего потока
+            данных...</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+        {{range .Categories}}
+        <button hx-get="/prompts?category={{.}}" hx-target="#prompts-grid"
+            class="px-4 py-1 border border-gray-700 hover:border-cyan-400 hover:text-cyan-400 transition-all text-sm cyber-font uppercase">
+            {{.}}
+        </button>
+        {{end}}
+        <button hx-get="/prompts?category=All" hx-target="#prompts-grid"
+            class="px-4 py-1 border border-cyan-400 text-cyan-400 cyber-font text-sm uppercase">
+            ВСЕ_КАТЕГОРИИ
+        </button>
+    </div>
+</div>
+
+<div id="prompts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {{template "prompts-list" .Prompts}}
+</div>
+{{end}}
+
+{{define "prompts-list"}}
+{{range .}}
+<div class="cyber-border bg-[#11111a] p-6 relative group overflow-hidden transition-all hover:scale-[1.02]">
+    <div class="absolute top-0 right-0 p-2 text-[10px] cyber-font text-gray-600 opacity-50">{{.ID}}//A-X</div>
+    <div class="mb-4">
+        <span class="text-xs cyber-font text-pink-500 uppercase border border-pink-500 px-2 py-0.5">{{.Category}}</span>
+    </div>
+    <h3 hx-get="/prompt?id={{.ID}}" hx-target="#modal-container"
+        class="cyber-font text-2xl font-bold mb-3 neon-text-blue group-hover:neon-text-pink transition-all cursor-pointer">
+        {{.Title}}
+    </h3>
+    <p class="text-gray-400 text-sm mb-6 leading-relaxed h-12 overflow-hidden italic">
+        "{{.Description}}"
+    </p>
+    <div class="flex justify-between items-center mt-auto">
+        <span class="text-2xl font-bold text-yellow-400 cyber-font">
+            {{printf "%.2f" .Price}} ₽
+        </span>
+        <button hx-get="/cart/add?id={{.ID}}" hx-target="#cart-count"
+            class="cyber-button px-6 py-2 text-white font-bold text-sm tracking-tighter glitch-hover">
+            В КОРЗИНУ
+        </button>
+    </div>
+    <div class="mt-4 pt-4 border-t border-gray-800 flex flex-wrap gap-2">
+        <span class="text-[10px] text-cyan-700 cyber-font uppercase cursor-help" hx-get="/prompt?id={{.ID}}"
+            hx-target="#modal-container">VIEW_DETAILS_CORE.EXE</span>
+    </div>
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,132 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER PROMPT STORE</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-blue: #00f2ff;
+            --neon-yellow: #f3ff00;
+            --dark-bg: #0a0a0f;
+            --card-bg: #151520;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e0e0e0;
+            font-family: 'Rajdhani', sans-serif;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 242, 255, 0.05) 0%, transparent 20%);
+        }
+
+        .cyber-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .cyber-border {
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.2), inset 0 0 5px rgba(0, 242, 255, 0.1);
+        }
+
+        .cyber-button {
+            background: linear-gradient(45deg, var(--neon-pink), #800080);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            transition: all 0.3s ease;
+        }
+
+        .cyber-button:hover {
+            box-shadow: 0 0 20px var(--neon-pink);
+            transform: scale(1.05);
+        }
+
+        .neon-text-pink {
+            text-shadow: 0 0 10px var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .neon-text-blue {
+            text-shadow: 0 0 10px var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .glitch-hover:hover {
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-2px, 2px);
+            }
+
+            40% {
+                transform: translate(-2px, -2px);
+            }
+
+            60% {
+                transform: translate(2px, 2px);
+            }
+
+            80% {
+                transform: translate(2px, -2px);
+            }
+
+            100% {
+                transform: translate(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <nav
+        class="border-b border-gray-800 p-6 flex justify-between items-center bg-black bg-opacity-50 backdrop-blur-md sticky top-0 z-50">
+        <h1 class="cyber-font text-3xl font-bold neon-text-blue tracking-tighter">
+            CYBER<span class="neon-text-pink">PROMPT</span>
+        </h1>
+        <div class="flex items-center space-x-8 text-lg font-medium">
+            <a href="/"
+                class="hover:text-cyan-400 transition-colors cyber-font text-sm uppercase tracking-widest">АРХИВ_ДАННЫХ</a>
+            <button hx-get="/cart" hx-target="#cart-container"
+                class="relative group flex items-center space-x-3 text-cyan-400 cyber-font transition-all hover:neon-text-blue">
+                <div class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="cart-count"
+                        class="absolute -top-2 -right-2 bg-pink-600 text-white text-[9px] px-1.5 py-0.5 rounded-full min-w-[18px] h-[18px] flex items-center justify-center shadow-[0_0_15px_#ff00ff] animate-pulse">0</span>
+                </div>
+                <span class="text-sm uppercase tracking-widest">ТЕРМИНАЛ</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto mt-12 px-4 pb-20">
+        {{template "content" .}}
+    </main>
+
+    <div id="modal-container"></div>
+    <div id="cart-container"></div>
+
+    <footer class="text-center p-8 border-t border-gray-900 text-gray-600 cyber-font text-xs tracking-widest">
+        &copy; 2077 NEURAL NETWORK PROMPT EXCHANGE. ALL RIGHTS RESERVED.
+    </footer>
+</body>
+
+</html>
+{{end}}

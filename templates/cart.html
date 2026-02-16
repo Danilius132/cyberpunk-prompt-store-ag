@@ -1,0 +1,73 @@
+<div id="cart-drawer"
+    class="fixed inset-y-0 right-0 w-full max-w-md bg-[#0a0a0f] border-l border-cyan-900 z-[110] shadow-[0_0_50px_rgba(0,0,0,0.9)] p-8 flex flex-col"
+    onclick="event.stopPropagation()">
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="cyber-font text-3xl font-bold neon-text-pink tracking-tighter italic">ТЕРМИНАЛ_СБОРА</h2>
+        <button onclick="document.getElementById('cart-container').innerHTML = ''"
+            class="text-gray-500 hover:text-white cyber-font text-2xl hover:neon-text-pink transition-all">✕</button>
+    </div>
+
+    <div class="flex-grow overflow-y-auto space-y-4 pr-2 custom-scrollbar">
+        {{range .Items}}
+        <div
+            class="p-4 bg-gray-900 bg-opacity-40 border border-gray-800 hover:border-cyan-900 transition-colors flex flex-col gap-3">
+            <div class="flex justify-between items-start">
+                <h4 class="cyber-font text-sm text-blue-400 leading-tight">{{.Title}}</h4>
+                <button hx-get="/cart/remove?id={{.ID}}" hx-target="#cart-container"
+                    class="text-[10px] text-red-900 hover:text-red-500 cyber-font uppercase">
+                    [удалить]
+                </button>
+            </div>
+
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3 bg-black bg-opacity-50 p-1 border border-gray-800">
+                    <button hx-get="/cart/decrease?id={{.ID}}" hx-target="#cart-container"
+                        class="w-6 h-6 flex items-center justify-center text-cyan-500 hover:bg-cyan-900 transition-colors">-</button>
+                    <span class="cyber-font text-xs min-w-[20px] text-center">{{.Count}}</span>
+                    <button hx-get="/cart/add?id={{.ID}}" hx-target="#cart-container"
+                        class="w-6 h-6 flex items-center justify-center text-cyan-500 hover:bg-cyan-900 transition-colors">+</button>
+                </div>
+                <div class="text-yellow-400 cyber-font text-sm font-bold">
+                    {{printf "%.2f" (multiply .Price (float64 .Count))}} ₽
+                </div>
+            </div>
+        </div>
+        {{else}}
+        <div class="flex flex-col items-center justify-center h-full opacity-30 cyber-font">
+            <div class="text-5xl mb-4 text-cyan-900">∅</div>
+            <p class="text-xs uppercase tracking-[0.2em]">Данные отсутствуют</p>
+        </div>
+        {{end}}
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-cyan-900 bg-[#0a0a0f]">
+        <div class="flex justify-between items-center mb-6">
+            <span class="cyber-font text-gray-500 text-xs">ИТОГО К АПРУВУ:</span>
+            <span class="cyber-font text-2xl font-bold text-yellow-500 shadow-yellow-500/20 shadow-sm">{{printf "%.2f"
+                .Total}} ₽</span>
+        </div>
+        <button
+            class="w-full cyber-button py-4 text-white font-black text-lg tracking-[0.1em] glitch-hover uppercase relative overflow-hidden group">
+            <span class="relative z-10">Авторизовать транзакцию</span>
+            <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
+        </button>
+    </div>
+</div>
+
+<style>
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #1a1a2a;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: var(--neon-blue);
+    }
+</style>
